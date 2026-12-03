@@ -272,3 +272,7 @@ agent.asSubject()
 
 agent.asVerifier()
 ```
+
+## Origin
+
+Re-hosted from [civicteam/identity-agent](https://github.com/civicteam/identity-agent), written by Daniel Kelleher at Civic (2021). The MIT license and its original copyright notice are kept unchanged.
