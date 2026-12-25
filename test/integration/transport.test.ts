@@ -1,5 +1,6 @@
 import { Agent } from '../../src';
 import { STORAGE_FOLDER } from '../../src/service/did/resolver/Resolver';
+import { S3Cache } from '../../src/service/did/resolver/S3Cache';
 import fetch from 'jest-fetch-mock';
 
 let sender: Agent;
@@ -14,6 +15,8 @@ const message = {
 
 describe('transport', () => {
   beforeEach(async () => {
+    // Use the local stub registry, so the test needs no AWS credentials.
+    jest.spyOn(S3Cache.prototype, 'hasPermissions').mockResolvedValue(false);
     sender = await Agent.register().build();
     recipient = await Agent.register().build();
   });
